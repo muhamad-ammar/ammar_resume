@@ -806,7 +806,7 @@
 
   const helpRows = [
     ["whoami", "who you are talking to"],
-    ["ls apps", "all eleven products"],
+    ["ls apps", "all thirteen products"],
     ["open <app>", "open a project, e.g. open pando"],
     ["flutter doctor", "the stack, checked"],
     ["experience", "roles and dates"],
