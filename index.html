@@ -1,19 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Muhammad Ammar — Staff Mobile Engineer</title>
   <meta name="description" content="Portfolio of Muhammad Ammar, a staff mobile engineer shipping Flutter, React Native, and SwiftUI products for energy, healthcare, education, and enterprise.">
   <meta name="author" content="Muhammad Ammar">
-  <meta name="theme-color" content="#14161c">
+  <meta name="theme-color" content="#0e0d0b">
   <meta property="og:title" content="Muhammad Ammar — Staff Mobile Engineer">
-  <meta property="og:description" content="Eleven shipped mobile products. Flutter, React Native, and SwiftUI.">
+  <meta property="og:description" content="Eleven mobile products you can open on a working phone. Flutter, React Native, and SwiftUI.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161c'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia' font-size='22' fill='%23f7f4ee'%3EMA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d0b'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia' font-size='22' fill='%23ff8a4c'%3EMA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+    } catch (error) {}
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,975 +37,72 @@
     "knowsAbout": ["Flutter", "React Native", "SwiftUI", "iOS", "Android"]
   }
   </script>
-  <style>
-    :root {
-      --ink: #16181d;
-      --muted: #5c6370;
-      --paper: #f3f0e8;
-      --card: #fffcf8;
-      --line: rgba(22, 24, 29, 0.1);
-      --accent: #8a3d22;
-      --accent-soft: #e4b79a;
-      --night: #14161c;
-      --night-text: #f7f4ee;
-      --shadow: 0 18px 40px rgba(22, 24, 29, 0.08);
-      --serif: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
-      --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--ink);
-      background: var(--paper);
-      color-scheme: light;
-    }
-    img { max-width: 100%; display: block; }
-    button, input { font: inherit; color: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; }
-    ul, ol { margin: 0; padding: 0; list-style: none; }
-    h1, h2, h3, p { margin: 0; }
-    :focus-visible { outline: 2px solid #c46a3a; outline-offset: 3px; }
-    ::selection { background: #ead9cc; color: var(--ink); }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .skip {
-      position: absolute;
-      left: 12px;
-      top: -48px;
-      z-index: 80;
-      background: white;
-      color: var(--ink);
-      padding: 8px 12px;
-      border-radius: 8px;
-    }
-    .skip:focus { top: 12px; }
-
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-
-    .eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    /* Header */
-    .site-header {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 40;
-      display: flex;
-      justify-content: center;
-      padding: 14px 0;
-      color: var(--night-text);
-      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-    }
-    .site-header.is-solid {
-      background: rgba(243, 240, 232, 0.92);
-      color: var(--ink);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
-    .header-inner {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--night-text);
-      color: var(--night);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-    .site-header.is-solid .brand-mark { background: var(--night); color: var(--night-text); }
-    .nav-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 1px solid rgba(247, 244, 238, 0.28);
-      background: transparent;
-      color: inherit;
-      place-items: center;
-    }
-    .site-header.is-solid .nav-toggle { border-color: var(--line); }
-    .nav-toggle .icon-close { display: none; }
-    .nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
-    .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
-    .icon { width: 18px; height: 18px; display: block; }
-    #site-nav { display: flex; align-items: center; gap: 2px; }
-    #site-nav a {
-      text-decoration: none;
-      font-size: 0.92rem;
-      padding: 8px 12px;
-      border-radius: 999px;
-    }
-    #site-nav a:hover { background: rgba(255, 255, 255, 0.08); }
-    .site-header.is-solid #site-nav a:hover { background: rgba(22, 24, 29, 0.05); }
-    #site-nav a.is-active:not(.nav-resume) {
-      text-decoration: underline;
-      text-underline-offset: 6px;
-      text-decoration-thickness: 1px;
-    }
-    .nav-resume {
-      margin-left: 8px;
-      border: 1px solid currentColor;
-      border-radius: 999px;
-    }
-    .site-header.is-solid .nav-resume {
-      background: var(--night);
-      color: var(--night-text);
-      border-color: var(--night);
-    }
-
-    /* Hero */
-    .hero {
-      background:
-        radial-gradient(900px 480px at 85% 10%, rgba(138, 61, 34, 0.28), transparent 60%),
-        radial-gradient(700px 420px at 0% 90%, rgba(36, 64, 58, 0.35), transparent 55%),
-        var(--night);
-      color: var(--night-text);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
-      pointer-events: none;
-    }
-    .hero-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.78fr);
-      gap: 56px;
-      align-items: end;
-      padding: 138px 0 80px;
-    }
-    .hero .eyebrow { color: var(--accent-soft); }
-    .hero h1 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(3.3rem, 8vw, 6.5rem);
-      line-height: 0.92;
-      letter-spacing: -0.045em;
-    }
-    .lede {
-      margin-top: 24px;
-      max-width: 46ch;
-      font-size: 1.125rem;
-      line-height: 1.65;
-      color: rgba(247, 244, 238, 0.78);
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .btn-light, .btn-ghost, .btn-solid, .store-link, .btn-details {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      border-radius: 999px;
-      font-weight: 600;
-      line-height: 1;
-    }
-    .btn-light, .btn-ghost { padding: 14px 18px; font-size: 0.95rem; }
-    .btn-light { background: var(--night-text); color: var(--night); }
-    .btn-light:hover { background: white; }
-    .btn-ghost { color: var(--night-text); border: 1px solid rgba(247, 244, 238, 0.35); background: transparent; }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.06); }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      margin-top: 28px;
-      color: rgba(247, 244, 238, 0.72);
-      font-size: 0.95rem;
-    }
-    .hero-meta a { text-decoration: none; }
-    .hero-meta a:hover { color: white; }
-
-    .portrait-frame {
-      position: relative;
-      border-radius: 28px;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #1c1e24;
-    }
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      transform: scale(1.45);
-      transform-origin: center 18%;
-    }
-    .portrait-frame::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 38%;
-      background: linear-gradient(transparent, rgba(10, 12, 16, 0.55));
-      z-index: 1;
-      pointer-events: none;
-    }
-    .portrait-badge {
-      position: absolute;
-      z-index: 2;
-      left: 16px;
-      bottom: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(20, 22, 28, 0.72);
-      color: white;
-      font-size: 0.85rem;
-      backdrop-filter: blur(10px);
-    }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-    }
-
-    /* Proof */
-    .proof-wrap { padding: 36px 0 8px; }
-    .proof-note {
-      margin-bottom: 14px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    .proof {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-    }
-    .proof a {
-      display: block;
-      height: 100%;
-      padding: 22px 20px 20px;
-      background: var(--paper);
-      text-decoration: none;
-    }
-    .proof a:hover { background: var(--card); }
-    .proof strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: clamp(1.8rem, 3vw, 2.45rem);
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-    .proof span { display: block; margin-top: 8px; color: #3c424c; }
-    .proof em {
-      display: block;
-      margin-top: 6px;
-      font-style: normal;
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    /* Sections */
-    .section { padding: 88px 0; }
-    .section-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
-      gap: 28px;
-      align-items: end;
-      margin-bottom: 28px;
-    }
-    .section h2 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(2.1rem, 4vw, 3.4rem);
-      letter-spacing: -0.035em;
-      line-height: 1.02;
-    }
-    .section-lede { color: var(--muted); font-size: 1.05rem; }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: transparent;
-      font-size: 0.9rem;
-    }
-    .filter[aria-pressed="true"] {
-      background: var(--night);
-      color: var(--night-text);
-      border-color: var(--night);
-    }
-    .result-count { color: var(--muted); font-size: 0.9rem; margin: 0; }
-    .empty {
-      padding: 28px;
-      text-align: center;
-      color: var(--muted);
-      border: 1px dashed var(--line);
-      border-radius: 16px;
-    }
-
-    /* Projects */
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .work-grid:not(.is-featured) {
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    }
-    @media (min-width: 721px) {
-      .work-grid.is-single .work:not([hidden]) { flex-direction: row; }
-      .work-grid.is-single .work:not([hidden]) .cover { flex: 0 0 340px; min-height: 380px; }
-      .work-grid.is-single .work:not([hidden]) .phone { width: 180px; height: 340px; }
-      .work-grid.is-single .work:not([hidden]) .screen { font-size: 12px; }
-      .work-grid.is-single .work:not([hidden]) .work-body { justify-content: center; }
-      .work-grid.is-single .work:not([hidden]) .work-actions { margin-top: 8px; }
-    }
-    .work-grid.is-featured { grid-template-columns: repeat(6, 1fr); }
-    .work-grid.is-featured .work { grid-column: span 2; }
-    .work-grid.is-featured .work:nth-child(1) {
-      grid-column: span 6;
-      flex-direction: row;
-    }
-    .work-grid.is-featured .work:nth-child(2),
-    .work-grid.is-featured .work:nth-child(3) { grid-column: span 3; }
-
-    .work {
-      display: flex;
-      flex-direction: column;
-      background: var(--card);
-      border: 1px solid rgba(22, 24, 29, 0.08);
-      border-radius: 22px;
-      overflow: hidden;
-      min-width: 0;
-      scroll-margin-top: 96px;
-      cursor: pointer;
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-    .work[hidden] { display: none !important; }
-    @media (hover: hover) {
-      .work:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow);
-        border-color: rgba(22, 24, 29, 0.16);
-      }
-    }
-    .work:focus-within { border-color: rgba(138, 61, 34, 0.45); }
-
-    .cover {
-      position: relative;
-      min-height: 300px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      padding: 28px 16px;
-    }
-    .index {
-      position: absolute;
-      z-index: 2;
-      top: 14px;
-      left: 16px;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.78);
-    }
-    .work-grid.is-featured .work:nth-child(1) .cover {
-      flex: 0 0 340px;
-      min-height: 460px;
-    }
-    .work-grid.is-featured .work:nth-child(1) .work-body { justify-content: center; }
-    .work-grid.is-featured .work:nth-child(1) .work-actions { margin-top: 8px; }
-    .work-body {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 20px 20px 18px;
-      flex: 1;
-    }
-    .work h3 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 1.55rem;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-    .work-grid.is-featured .work:nth-child(1) h3 {
-      font-size: clamp(2rem, 3vw, 2.7rem);
-    }
-    .work .blurb {
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .work-grid.is-featured .work:nth-child(1) .blurb { -webkit-line-clamp: 4; }
-    .metrics { display: flex; flex-wrap: wrap; gap: 16px 22px; }
-    .metrics strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-    .metrics span { color: var(--muted); font-size: 0.8rem; }
-    .tech { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tech li, .tags li {
-      font-size: 0.78rem;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: var(--paper);
-      color: #3a404a;
-    }
-    .work-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-top: auto;
-      padding-top: 4px;
-    }
-    .btn-details, .btn-solid {
-      border: 0;
-      background: var(--night);
-      color: var(--night-text);
-      padding: 10px 14px;
-      font-size: 0.875rem;
-    }
-    .btn-details:hover, .btn-solid:hover { background: #2a2e38; }
-    .store-link {
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink);
-      font-size: 0.8125rem;
-      font-weight: 600;
-    }
-    .store-link:hover { border-color: rgba(22, 24, 29, 0.28); background: var(--paper); }
-    .note-pill {
-      font-size: 0.78rem;
-      color: var(--muted);
-      padding: 8px 2px;
-    }
-
-    /* Phones */
-    .phone {
-      width: 150px;
-      height: 280px;
-      border-radius: 26px;
-      padding: 8px;
-      background: #0c0d10;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 24px 40px rgba(0, 0, 0, 0.28);
-      position: relative;
-      flex: none;
-    }
-    .work-grid.is-featured .work:nth-child(1) .phone {
-      width: 200px;
-      height: 400px;
-      margin-bottom: 0;
-    }
-    .notch {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 54px;
-      height: 10px;
-      border-radius: 8px;
-      background: #0c0d10;
-      z-index: 2;
-    }
-    .screen {
-      height: 100%;
-      border-radius: 18px;
-      overflow: hidden;
-      padding: 22px 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      color: white;
-      font-size: 10px;
-      line-height: 1.25;
-    }
-    .work-grid.is-featured .work:nth-child(1) .screen { font-size: 12px; padding-top: 28px; }
-    .s-top, .s-row { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
-    .s-top { opacity: 0.72; }
-    .s-kicker { letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78em; opacity: 0.62; }
-    .s-title { font-size: 1.45em; font-weight: 600; letter-spacing: -0.03em; }
-    .s-sub { opacity: 0.7; }
-    .s-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
-      padding: 7px 8px;
-    }
-    .s-bar { height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
-    .s-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--hi); }
-    .hi { color: var(--hi); }
-    .opt.on { box-shadow: inset 0 0 0 1px var(--hi); }
-    .ring {
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
-      margin: 2px auto;
-      background: conic-gradient(var(--hi) 0 72%, rgba(255, 255, 255, 0.14) 0);
-      display: grid;
-      place-items: center;
-    }
-    .ring div {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .ring b { font-size: 1.35em; }
-    .avatars { display: flex; }
-    .avatars span {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--hi) 60%, #111);
-      border: 2px solid var(--bg);
-      margin-right: -6px;
-    }
-    .bubble {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 10px 10px 10px 3px;
-      padding: 6px 8px;
-      max-width: 92%;
-    }
-    .bubble.me {
-      align-self: flex-end;
-      background: color-mix(in srgb, var(--hi) 28%, transparent);
-      border-radius: 10px 10px 3px 10px;
-    }
-    .photo-stage {
-      flex: 1;
-      min-height: 64px;
-      border-radius: 12px;
-      background:
-        linear-gradient(160deg, color-mix(in srgb, var(--hi) 75%, white), transparent 62%),
-        #3a2434;
-    }
-    .chips { display: flex; gap: 4px; flex-wrap: wrap; }
-    .chips span { padding: 3px 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); }
-    .chips span.on { background: var(--hi); color: #1a1020; }
-    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-    .cal i { display: block; aspect-ratio: 1; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
-    .cal i.on { background: var(--hi); }
-
-    .shot {
-      max-height: 248px;
-      width: auto;
-      max-width: 88%;
-      object-fit: contain;
-      border-radius: 18px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
-    }
-    .work-grid.is-featured .work:nth-child(1) .shot { max-height: 390px; }
-    .case-layout.has-shots { grid-template-columns: minmax(240px, 360px) minmax(0, 1fr); }
-    .case-shots {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 16px;
-      background: #14161c;
-      overflow: auto;
-    }
-    .case-shots img {
-      width: min(210px, 100%);
-      height: auto;
-      border-radius: 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-    .case-shots img.wide { width: min(320px, 100%); }
-
-    .c-pando { background: radial-gradient(120% 90% at 50% 100%, #1c4a3c, #0c1c18 60%); }
-    .c-health { background: radial-gradient(120% 90% at 50% 100%, #1a4a52, #0e1c20 60%); }
-    .c-semieta { background: radial-gradient(120% 90% at 50% 100%, #5a3a28, #1a1410 60%); }
-    .c-uni { background: radial-gradient(120% 90% at 50% 100%, #1d3f72, #0e1828 60%); }
-    .c-jeenie { background: radial-gradient(120% 90% at 50% 100%, #4a2d78, #160e24 60%); }
-    .c-free { background: radial-gradient(120% 90% at 50% 100%, #3d3428, #161410 60%); }
-    .c-aims { background: radial-gradient(120% 90% at 50% 100%, #34306a, #141226 60%); }
-    .c-photo { background: radial-gradient(120% 90% at 50% 100%, #6a3058, #1a1018 60%); }
-    .c-kiosk { background: radial-gradient(120% 90% at 50% 100%, #1e4a38, #101612 60%); }
-    .c-phish { background: radial-gradient(120% 90% at 50% 100%, #243848, #101418 60%); }
-    .c-community { background: radial-gradient(120% 90% at 50% 100%, #6a4a2a, #1a140e 60%); }
-
-    .s-pando { --hi: #9ddec0; --bg: #10241e; background: var(--bg); }
-    .s-health { --hi: #9ee0e0; --bg: #102428; background: var(--bg); }
-    .s-semieta { --hi: #f0c9a0; --bg: #241910; background: var(--bg); }
-    .s-uni { --hi: #9dc2ff; --bg: #12243c; background: var(--bg); }
-    .s-jeenie { --hi: #d4c2ff; --bg: #1c1230; background: var(--bg); }
-    .s-free { --hi: #f0e2c8; --bg: #1c1914; background: var(--bg); }
-    .s-aims { --hi: #c8c2ff; --bg: #1a1830; background: var(--bg); }
-    .s-photo { --hi: #ffc2e0; --bg: #241422; background: var(--bg); }
-    .s-kiosk { --hi: #b7ebc8; --bg: #121c16; background: var(--bg); }
-    .s-phish { --hi: #ffb4a8; --bg: #12181e; background: var(--bg); }
-    .s-community { --hi: #ffd7a8; --bg: #261c14; background: var(--bg); }
-
-    /* Dialog */
-    #caseDialog {
-      width: min(980px, calc(100vw - 32px));
-      max-height: calc(100vh - 32px);
-      padding: 0;
-      border: 0;
-      border-radius: 28px;
-      background: var(--card);
-      color: var(--ink);
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35);
-      overflow: auto;
-    }
-    #caseDialog::backdrop {
-      background: rgba(16, 18, 22, 0.64);
-      backdrop-filter: blur(8px);
-    }
-    .dialog-shell { position: relative; }
-    .dialog-close {
-      position: sticky;
-      top: 14px;
-      float: right;
-      margin: 14px 14px -54px 0;
-      z-index: 3;
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: rgba(255, 252, 248, 0.94);
-      display: grid;
-      place-items: center;
-    }
-    .case-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 480px; }
-    .cover.in-dialog {
-      height: auto;
-      min-height: 100%;
-      align-items: center;
-    }
-    .cover.in-dialog .phone { width: 200px; height: 400px; margin: 0; }
-    .cover.in-dialog .screen { font-size: 12px; padding-top: 28px; }
-    .case-copy { padding: 36px 56px 36px 28px; }
-    .case-copy h2 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-    }
-    .case-lead { margin-top: 14px; color: #3c424c; font-size: 1.05rem; }
-    .case-points { margin-top: 18px; }
-    .case-points li, .role-list li {
-      position: relative;
-      padding-left: 16px;
-      margin-top: 10px;
-      color: #2c323c;
-      line-height: 1.6;
-    }
-    .case-points li::before, .role-list li::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      position: absolute;
-      left: 0;
-      top: 0.55em;
-    }
-    .stack-label {
-      margin: 22px 0 8px;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .case-note { margin-top: 18px; color: var(--muted); }
-
-    /* Experience, skills, education */
-    .role {
-      display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
-      gap: 28px;
-      padding: 32px 0;
-      border-top: 1px solid var(--line);
-    }
-    .roles { border-bottom: 1px solid var(--line); }
-    .role-aside { color: var(--muted); font-size: 0.92rem; padding-top: 4px; }
-    .role-aside strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
-    .role h3 { font-size: 1.35rem; letter-spacing: -0.02em; font-weight: 600; }
-    .role-company { color: var(--accent); font-weight: 600; margin-top: 4px; }
-    .role-list { max-width: 68ch; margin-top: 8px; }
-
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .principles article {
-      background: var(--card);
-      border: 1px solid rgba(22, 24, 29, 0.08);
-      border-radius: 18px;
-      padding: 22px;
-    }
-    .principles h3 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 1.45rem;
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
-    }
-    .principles p, .edu-copy p { color: var(--muted); }
-    .skill-groups {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    .skill-groups h3 {
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tags li {
-      font-size: 0.9rem;
-      padding: 7px 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-    }
-    .edu {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-      align-items: end;
-      padding-top: 8px;
-    }
-    .edu h3 { font-size: 1.5rem; letter-spacing: -0.02em; font-weight: 600; margin-bottom: 6px; }
-    .edu-dates {
-      font-family: var(--serif);
-      font-size: 1.6rem;
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    .site-footer {
-      background: var(--night);
-      color: var(--night-text);
-      padding: 96px 0 32px;
-    }
-    .site-footer .eyebrow { color: var(--accent-soft); }
-    .footer-email {
-      display: inline-block;
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(1.8rem, 4.5vw, 3.4rem);
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-    .footer-email:hover { color: var(--accent-soft); }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      margin-top: 28px;
-    }
-    .footer-links a { text-underline-offset: 3px; }
-    .footer-links a:hover { color: var(--accent-soft); }
-    .copyright { margin-top: 64px; color: rgba(247, 244, 238, 0.5); font-size: 0.85rem; }
-
-    @media (max-width: 1040px) {
-      .nav-toggle { display: grid; }
-      #site-nav {
-        display: none;
-        position: absolute;
-        top: calc(100% + 10px);
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px;
-        background: var(--card);
-        color: var(--ink);
-        border-radius: 16px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
-      }
-      #site-nav.is-open { display: flex; }
-      #site-nav a { padding: 12px 14px; }
-      #site-nav a:hover { background: var(--paper); }
-      .nav-resume {
-        margin: 6px 0 0;
-        text-align: center;
-        background: var(--night);
-        color: var(--night-text);
-        border-color: var(--night);
-      }
-    }
-
-    @media (max-width: 980px) {
-      .hero-grid, .section-head, .principles, .skill-groups { grid-template-columns: 1fr; }
-      .proof { grid-template-columns: 1fr 1fr; }
-      .work-grid,
-      .work-grid.is-featured,
-      .work-grid:not(.is-featured) { grid-template-columns: 1fr 1fr; }
-      .work-grid.is-featured .work,
-      .work-grid.is-featured .work:nth-child(2),
-      .work-grid.is-featured .work:nth-child(3) {
-        grid-column: auto;
-        flex-direction: column;
-      }
-      .work-grid.is-featured .work:nth-child(1) { grid-column: 1 / -1; }
-      .portrait-frame { max-width: 420px; }
-    }
-
-    @media (max-width: 720px) {
-      .wrap { width: min(1120px, calc(100% - 32px)); }
-      .hero-grid { padding-top: 112px; }
-      .work-grid,
-      .work-grid.is-featured,
-      .work-grid:not(.is-featured),
-      .proof { grid-template-columns: 1fr; }
-      .work-grid.is-featured .work:nth-child(1) { flex-direction: column; }
-      .work-grid.is-featured .work:nth-child(1) .cover {
-        flex-basis: auto;
-        min-height: 320px;
-      }
-      .work-grid.is-featured .work:nth-child(1) .phone {
-        width: 160px;
-        height: 300px;
-      }
-      .role, .edu, .case-layout, .case-layout.has-shots { grid-template-columns: 1fr; }
-      .case-shots { max-height: none; }
-      .edu { align-items: start; }
-      .case-copy { padding: 22px 20px 28px; }
-      .cover.in-dialog { min-height: 280px; }
-      .cover.in-dialog .phone { width: 150px; height: 280px; }
-      .brand-name { display: none; }
-      .section { padding: 72px 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-      .portrait-frame img { transform: none; }
-    }
-
-    @media print {
-      .site-header, .nav-toggle, .filters, .hero-actions, #caseDialog { display: none !important; }
-      .hero, .site-footer { background: white; color: black; }
-      .work { break-inside: avoid; box-shadow: none; }
-    }
-  </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9L11 3zm7.5 11l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/></symbol>
+      <symbol id="i-kiosk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="12" rx="2"/><path d="M12 15.5v4M8 20.5h8M8.5 8h7M8.5 11h4"/></g></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.8L12 3z"/><path d="M9 12l2.2 2.2 4-4.4"/></g></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0111 0M15.5 5.8a3 3 0 010 5.4M17 14.6a5.2 5.2 0 013.5 4.9"/></g></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 8l7.5 5.5L19.5 8"/></g></symbol>
+      <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M6.2 9.6h2.7V18H6.2zM7.55 5.5a1.56 1.56 0 110 3.12 1.56 1.56 0 010-3.12zM10.7 9.6h2.58v1.15h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.23 1.8 3.23 4.13V18h-2.69v-4c0-.96-.02-2.19-1.33-2.19-1.34 0-1.54 1.04-1.54 2.12V18H10.7z"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18M9.8 12.5h5.4M9.8 16h5.4"/></g></symbol>
+      <symbol id="i-term" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 8l4.5 4L5 16M12.5 16.5H19"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5v-.5a2 2 0 00-2-2H6.5a2 2 0 00-2 2v7a2 2 0 002 2H7"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
   <a class="skip" href="#work">Skip to projects</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="header-inner">
       <a class="brand" href="#top">
-        <span class="brand-mark">MA</span>
-        <span class="brand-name">Muhammad Ammar</span>
+        <span class="avatar" aria-hidden="true"></span>
+        <span class="brand-text"><b>Muhammad Ammar</b><small>Staff Mobile Engineer</small></span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Menu</span>
-        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
       <nav id="site-nav" aria-label="Primary">
         <a href="#work">Work</a>
+        <a href="#terminal">Terminal</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
-        <a class="nav-resume" href="Muhammad_Ammar_Resume.pdf" download>Resume</a>
       </nav>
+      <div class="header-tools">
+        <p class="clock" title="Local time in Lahore"><span class="live-dot" aria-hidden="true"></span><span class="sr-only">Local time in </span>Lahore <time data-clock>--:--</time></p>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-resume" href="Muhammad_Ammar_Resume.pdf" download>Resume</a>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Menu</span>
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
       <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Staff Mobile Engineer · AlhadiTech</p>
-          <h1>Muhammad<br>Ammar</h1>
-          <p class="lede">4+ years building cross-platform apps with Flutter, React Native, and SwiftUI. I work on architecture, API integration, and performance through to the store release.</p>
+        <div class="hero-copy">
+          <p class="status-pill"><span class="live-dot" aria-hidden="true"></span>Staff Mobile Engineer · AlhadiTech</p>
+          <h1>Eleven products.<br>One phone.<br><em>Unlock it.</em></h1>
+          <p class="lede">I'm Muhammad Ammar. 4+ years building cross-platform apps with Flutter, React Native, and SwiftUI. I work on architecture, API integration, and performance through to the store release.</p>
           <div class="hero-actions">
-            <a class="btn-light" href="#work">View projects</a>
-            <a class="btn-ghost" href="Muhammad_Ammar_Resume.pdf" download>Download resume</a>
+            <a class="btn btn-primary" href="#work">View projects</a>
+            <a class="btn btn-ghost" href="Muhammad_Ammar_Resume.pdf" download>Download resume</a>
           </div>
           <ul class="hero-meta">
             <li><a href="mailto:ammarmuhammad992@gmail.com">ammarmuhammad992@gmail.com</a></li>
@@ -1006,36 +111,113 @@
             <li>Lahore, Pakistan</li>
           </ul>
         </div>
-        <div class="portrait-frame">
-          <img src="ammar.jpeg" alt="Portrait of Muhammad Ammar" width="1081" height="721">
-          <p class="portrait-badge"><span class="live-dot" aria-hidden="true"></span>Lahore, Pakistan</p>
+
+        <div class="phone-stage">
+          <button class="float-chip fc-1" type="button" data-skill-filter="flutter" data-kind="tag">Flutter</button>
+          <button class="float-chip fc-2" type="button" data-skill-filter="react-native" data-kind="tag">React Native</button>
+          <button class="float-chip fc-3" type="button" data-skill-filter="swift" data-kind="tag">SwiftUI</button>
+          <button class="float-chip fc-4" type="button" data-skill-filter="Firebase" data-kind="tech">Firebase</button>
+          <button class="float-chip fc-5" type="button" data-skill-filter="TypeScript" data-kind="tech">TypeScript</button>
+
+          <div class="device" id="phone" data-state="locked" role="group" aria-label="Working phone with my apps installed">
+            <button class="device-power" type="button" data-phone-lock aria-label="Lock the phone" tabindex="-1"></button>
+            <div class="d-screen">
+              <div class="statusbar" aria-hidden="true">
+                <time class="sb-time" data-clock>9:41</time>
+                <span class="island"></span>
+                <span class="sb-icons">
+                  <svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx=".8" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 10.8l2.1-2.3a3 3 0 00-4.2 0L8 10.8zM2.9 5.3a7.2 7.2 0 0110.2 0l1.3-1.4a9 9 0 00-12.8 0l1.3 1.4zM5.2 7.7a4 4 0 015.6 0l1.3-1.4a5.8 5.8 0 00-8.2 0l1.3 1.4z" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 27 12" width="25" height="11"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><path d="M24.5 4v4c.9-.3 1.5-1.1 1.5-2s-.6-1.7-1.5-2z" fill="currentColor" opacity=".5"/></svg>
+                </span>
+              </div>
+
+              <div class="lock" data-screen="lock">
+                <img class="lock-wall" src="ammar.jpeg" alt="" width="1081" height="721">
+                <div class="lock-top">
+                  <p class="lock-date" data-date>Lahore, Pakistan</p>
+                  <p class="lock-time"><time data-clock>9:41</time></p>
+                </div>
+                <ul class="notifs">
+                  <li><button class="notif" type="button" data-open-app="pando">
+                    <img src="icons/pando.webp" alt="" width="256" height="256">
+                    <span><b>Pando Electric</b><span>10,000+ monthly active users across three countries.</span></span>
+                  </button></li>
+                  <li><button class="notif" type="button" data-open-app="healthacademia">
+                    <img src="icons/health.webp" alt="" width="256" height="256">
+                    <span><b>Healthacademia</b><span>8,000 downloads and a 4.4★ rating in the first quarter.</span></span>
+                  </button></li>
+                  <li><button class="notif" type="button" data-open-app="freelance">
+                    <img src="icons/staftr.webp" alt="" width="256" height="256">
+                    <span><b>Staftr</b><span>4.6★ from 300+ reviews within six weeks of launch.</span></span>
+                  </button></li>
+                </ul>
+                <button class="unlock" type="button" data-unlock>
+                  <span class="unlock-label">Swipe up to unlock</span>
+                  <span class="unlock-bar" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="home" data-screen="home">
+                <div class="widget">
+                  <p class="widget-kicker"><span class="live-dot" aria-hidden="true"></span>Now</p>
+                  <p class="widget-title">Staff Mobile Engineer</p>
+                  <p class="widget-sub">AlhadiTech · since 18 Oct 2026</p>
+                </div>
+                <ul class="app-grid" data-app-grid aria-label="My apps"></ul>
+                <ul class="dock" aria-label="Contact">
+                  <li><a class="dock-app" href="mailto:ammarmuhammad992@gmail.com" aria-label="Email me"><span class="tile t-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></span></a></li>
+                  <li><a class="dock-app" href="https://linkedin.com/in/mammar2826/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><span class="tile t-in"><svg aria-hidden="true"><use href="#i-in"/></svg></span></a></li>
+                  <li><a class="dock-app" href="Muhammad_Ammar_Resume.pdf" download aria-label="Download resume"><span class="tile t-doc"><svg aria-hidden="true"><use href="#i-doc"/></svg></span></a></li>
+                  <li><a class="dock-app" href="#terminal" aria-label="Open the terminal section"><span class="tile t-term"><svg aria-hidden="true"><use href="#i-term"/></svg></span></a></li>
+                </ul>
+              </div>
+
+              <div class="appview" data-screen="app" aria-live="polite">
+                <div class="app-head">
+                  <span class="app-head-icon" data-app-icon></span>
+                  <p class="app-head-text"><b data-app-name></b><span data-app-kind></span></p>
+                  <button class="app-close" type="button" data-app-close aria-label="Close app and go home"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+                </div>
+                <div class="app-carousel" data-app-carousel tabindex="0" role="group" aria-label="App screens"></div>
+                <div class="app-dots" data-app-dots></div>
+                <div class="app-foot">
+                  <button class="app-details" type="button" data-app-details>Case study</button>
+                  <span class="app-links" data-app-links></span>
+                </div>
+              </div>
+
+              <button class="home-indicator" type="button" data-phone-home aria-label="Go to the home screen"></button>
+            </div>
+          </div>
+          <p class="phone-hint" data-phone-hint aria-live="polite">It works. Swipe up, or tap, to unlock.</p>
         </div>
       </div>
     </section>
 
     <div class="proof-wrap">
       <div class="wrap">
-        <p class="proof-note">Outcomes from shipped product work.</p>
-        <div class="proof">
-          <article><a href="#pando"><strong>10,000+</strong><span>Monthly active users</span><em>Pando Electric</em></a></article>
-          <article><a href="#healthacademia"><strong>8,000</strong><span>Downloads in a quarter</span><em>Healthacademia</em></a></article>
-          <article><a href="#freelance"><strong>4.6★</strong><span>From 300+ launch reviews</span><em>Staftr</em></a></article>
-          <article><a href="#semieta"><strong>30%</strong><span>Fewer double-bookings</span><em>Semieta Site Access</em></a></article>
+        <p class="proof-note reveal">Outcomes from shipped product work.</p>
+        <div class="proof reveal">
+          <article><a href="#pando"><strong data-count="10000" data-suffix="+">10,000+</strong><span>Monthly active users</span><em>Pando Electric</em></a></article>
+          <article><a href="#healthacademia"><strong data-count="8000">8,000</strong><span>Downloads in a quarter</span><em>Healthacademia</em></a></article>
+          <article><a href="#freelance"><strong data-count="4.6" data-decimals="1" data-suffix="★">4.6★</strong><span>From 300+ launch reviews</span><em>Staftr</em></a></article>
+          <article><a href="#semieta"><strong data-count="30" data-suffix="%">30%</strong><span>Fewer double-bookings</span><em>Semieta Site Access</em></a></article>
         </div>
       </div>
     </div>
 
     <section class="section" id="work">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <p class="eyebrow">Selected work</p>
             <h2>Eleven products, from EV chargers to exam prep.</h2>
           </div>
-          <p class="section-lede">Filter by stack, then open a project for the outcome, the technologies, and the store listing.</p>
+          <p class="section-lede">Filter by stack, hover a device to flip through its screens, then open a project for the outcome, the technologies, and the store listing.</p>
         </div>
 
-        <div class="toolbar">
+        <div class="toolbar reveal">
           <div class="filters" role="toolbar" aria-label="Filter projects">
             <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
             <button class="filter" type="button" data-filter="react-native" aria-pressed="false">React Native</button>
@@ -1043,19 +225,24 @@
             <button class="filter" type="button" data-filter="swift" aria-pressed="false">Swift</button>
             <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
             <button class="filter" type="button" data-filter="iot" aria-pressed="false">IoT</button>
+            <button class="filter filter-custom" type="button" data-filter-custom aria-pressed="true" hidden></button>
           </div>
-          <p class="result-count" aria-live="polite" data-count>11 projects</p>
+          <p class="result-count" aria-live="polite" data-count-label>11 projects</p>
         </div>
 
-        <div class="work-grid is-featured">
-          <article class="work" id="pando" data-tags="react-native iot">
+        <div class="work-grid">
+          <article class="work" id="pando" data-tags="react-native iot" data-short="Pando" data-slug="pando">
             <div class="cover c-pando">
               <span class="index">01</span>
-              <img class="shot" src="shots/pando-charging.webp" alt="Pando Electric charger session with a live charge timer and usage stats">
+              <div class="mini"><div class="mini-screen">
+                <img src="shots/pando-charging.webp" alt="Pando Electric charger session with a live charge timer and usage stats" width="560" height="1212" loading="lazy" decoding="async">
+              </div></div>
             </div>
             <div class="work-body">
-              <p class="eyebrow">EV charging · React Native</p>
-              <h3>Pando Electric Gen 2.0</h3>
+              <div class="work-title">
+                <img class="app-ico" src="icons/pando.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+                <div><p class="eyebrow">EV charging · React Native</p><h3>Pando Electric Gen 2.0</h3></div>
+              </div>
               <p class="blurb">IoT charging platform with Bluetooth charger control, live session telemetry, and billing.</p>
               <ul class="metrics">
                 <li><strong>10k+</strong><span>monthly active users</span></li>
@@ -1070,8 +257,8 @@
             </div>
             <template>
               <div class="case-layout has-shots"><div class="case-shots">
-                <img src="shots/pando-devices.webp" alt="Pando Electric property list with available chargers">
-                <img src="shots/pando-charging.webp" alt="Pando Electric charging screen with power, usage, and temperature">
+                <img src="shots/pando-charging.webp" alt="Pando Electric charging screen with power, usage, and temperature" width="560" height="1212">
+                <img src="shots/pando-devices.webp" alt="Pando Electric property list with available chargers" width="560" height="1212">
               </div><div class="case-copy">
                 <p class="eyebrow">EV charging · React Native</p>
                 <h2>Pando Electric Gen 2.0</h2>
@@ -1091,14 +278,18 @@
             </template>
           </article>
 
-          <article class="work" id="healthacademia" data-tags="react-native">
+          <article class="work" id="healthacademia" data-tags="react-native" data-short="Health" data-slug="health">
             <div class="cover c-health">
               <span class="index">02</span>
-              <img class="shot" src="shots/health-challenges.webp" alt="Healthacademia assessments with a course mock exam progress ring">
+              <div class="mini"><div class="mini-screen">
+                <img src="shots/health-challenges.webp" alt="Healthacademia assessments with a course mock exam progress ring" width="560" height="1214" loading="lazy" decoding="async">
+              </div></div>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Medical exams · React Native</p>
-              <h3>Healthacademia</h3>
+              <div class="work-title">
+                <img class="app-ico" src="icons/health.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+                <div><p class="eyebrow">Medical exams · React Native</p><h3>Healthacademia</h3></div>
+              </div>
               <p class="blurb">Regional exam platform with customizable assessments, adaptive difficulty, and timed simulations.</p>
               <ul class="metrics">
                 <li><strong>8,000</strong><span>downloads in quarter one</span></li>
@@ -1113,9 +304,9 @@
             </div>
             <template>
               <div class="case-layout has-shots"><div class="case-shots">
-                <img src="shots/health-challenges.webp" alt="Assessments screen for a medical exam course">
-                <img src="shots/health-median.webp" alt="Mock exam result with percentile and sample median">
-                <img src="shots/health-review.webp" alt="Question review filtered to incorrect questions">
+                <img src="shots/health-challenges.webp" alt="Assessments screen for a medical exam course" width="560" height="1214">
+                <img src="shots/health-median.webp" alt="Mock exam result with percentile and sample median" width="560" height="1214">
+                <img src="shots/health-review.webp" alt="Question review filtered to incorrect questions" width="230" height="499">
               </div><div class="case-copy">
                 <p class="eyebrow">Medical exams · React Native</p>
                 <h2>Healthacademia</h2>
@@ -1135,14 +326,18 @@
             </template>
           </article>
 
-          <article class="work" id="semieta" data-tags="swift">
+          <article class="work" id="semieta" data-tags="swift" data-short="Semieta" data-slug="semieta">
             <div class="cover c-semieta">
               <span class="index">03</span>
-              <img class="shot" src="shots/semieta-welcome.webp" alt="Site check-in welcome screen with sign in and sign out">
+              <div class="mini is-tablet"><div class="mini-screen">
+                <img src="shots/semieta-welcome.webp" alt="Site check-in welcome screen with sign in and sign out" width="900" height="675" loading="lazy" decoding="async">
+              </div></div>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Facility access · SwiftUI</p>
-              <h3>Semieta Site Access</h3>
+              <div class="work-title">
+                <img class="app-ico" src="icons/semieta.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+                <div><p class="eyebrow">Facility access · SwiftUI</p><h3>Semieta Site Access</h3></div>
+              </div>
               <p class="blurb">Facility management for booking resources and access, with timezone-aware conflict checks.</p>
               <ul class="metrics">
                 <li><strong>200+</strong><span>staff across five offices</span></li>
@@ -1156,8 +351,8 @@
             </div>
             <template>
               <div class="case-layout has-shots"><div class="case-shots">
-                <img class="wide" src="shots/semieta-role.webp" alt="Check-in choice between visitor and contractor">
-                <img class="wide" src="shots/semieta-welcome.webp" alt="Welcome screen for store sign in and sign out">
+                <img class="wide" src="shots/semieta-role.webp" alt="Check-in choice between visitor and contractor" width="900" height="675">
+                <img class="wide" src="shots/semieta-welcome.webp" alt="Welcome screen for store sign in and sign out" width="900" height="675">
               </div><div class="case-copy">
                 <p class="eyebrow">Facility access · SwiftUI</p>
                 <h2>Semieta Site Access</h2>
@@ -1176,14 +371,18 @@
             </template>
           </article>
 
-          <article class="work" id="university" data-tags="react-native">
+          <article class="work" id="university" data-tags="react-native" data-short="10PU" data-slug="10pu">
             <div class="cover c-uni">
               <span class="index">04</span>
-              <img class="shot" src="shots/10pu-home.webp" alt="10Pearls University home with latest and top courses">
+              <div class="mini is-poster"><div class="mini-screen">
+                <img src="shots/10pu-home.webp" alt="10Pearls University home with latest and top courses" width="560" height="1212" loading="lazy" decoding="async">
+              </div></div>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Learning · React Native</p>
-              <h3>10Pearls University</h3>
+              <div class="work-title">
+                <img class="app-ico" src="icons/10pu.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+                <div><p class="eyebrow">Learning · React Native</p><h3>10Pearls University</h3></div>
+              </div>
               <p class="blurb">Enterprise learning app for tech and non-tech courses, bootcamps, quizzes, and assessments.</p>
               <ul class="tech"><li>React Native</li><li>TypeScript</li><li>Firebase</li></ul>
               <div class="work-actions">
@@ -1194,8 +393,8 @@
             </div>
             <template>
               <div class="case-layout has-shots"><div class="case-shots">
-                <img src="shots/10pu-home.webp" alt="10Pearls University course catalog on the home screen">
-                <img src="shots/10pu-course.webp" alt="Course description for a business analysis blueprint">
+                <img src="shots/10pu-home.webp" alt="10Pearls University course catalog on the home screen" width="560" height="1212">
+                <img src="shots/10pu-course.webp" alt="Course description for a business analysis blueprint" width="560" height="1212">
               </div><div class="case-copy">
                 <p class="eyebrow">Learning · React Native</p>
                 <h2>10Pearls University</h2>
@@ -1215,14 +414,18 @@
             </template>
           </article>
 
-          <article class="work" id="jeenie" data-tags="flutter">
+          <article class="work" id="jeenie" data-tags="flutter" data-short="Jeenie" data-slug="jeenie">
             <div class="cover c-jeenie">
               <span class="index">05</span>
-              <img class="shot" src="shots/jeenie-welcome.webp" alt="Jeenie welcome screen for on-demand audio and video interpreting">
+              <div class="mini is-poster"><div class="mini-screen">
+                <img src="shots/jeenie-welcome.webp" alt="Jeenie welcome screen for on-demand audio and video interpreting" width="560" height="1212" loading="lazy" decoding="async">
+              </div></div>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Live interpreting · Flutter</p>
-              <h3>Jeenie</h3>
+              <div class="work-title">
+                <img class="app-ico" src="icons/jeenie.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+                <div><p class="eyebrow">Live interpreting · Flutter</p><h3>Jeenie</h3></div>
+              </div>
               <p class="blurb">24/7 live interpreting with messaging and video for teams that need a person on the call.</p>
               <ul class="tech"><li>Flutter</li><li>Dart</li><li>Firebase</li></ul>
               <div class="work-actions">
@@ -1233,8 +436,8 @@
             </div>
             <template>
               <div class="case-layout has-shots"><div class="case-shots">
-                <img src="shots/jeenie-call.webp" alt="Live video interpreting call with an interpreter and a client team">
-                <img src="shots/jeenie-welcome.webp" alt="Jeenie language and service picker before connecting">
+                <img src="shots/jeenie-welcome.webp" alt="Jeenie language and service picker before connecting" width="560" height="1212">
+                <img src="shots/jeenie-call.webp" alt="Live video interpreting call with an interpreter and a client team" width="560" height="1212">
               </div><div class="case-copy">
                 <p class="eyebrow">Live interpreting · Flutter</p>
                 <h2>Jeenie</h2>
@@ -1254,14 +457,18 @@
             </template>
           </article>
 
-          <article class="work" id="freelance" data-tags="react-native">
+          <article class="work" id="freelance" data-tags="react-native" data-short="Staftr" data-slug="staftr">
             <div class="cover c-free">
               <span class="index">06</span>
-              <img class="shot" src="shots/staftr-role.webp" alt="Staftr role dashboard with time tracking, documents, and messages">
+              <div class="mini is-poster"><div class="mini-screen">
+                <img src="shots/staftr-role.webp" alt="Staftr role dashboard with time tracking, documents, and messages" width="560" height="1212" loading="lazy" decoding="async">
+              </div></div>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Marketplace · React Native</p>
-              <h3>Staftr</h3>
+              <div class="work-title">
+                <img class="app-ico" src="icons/staftr.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+                <div><p class="eyebrow">Marketplace · React Native</p><h3>Staftr</h3></div>
+              </div>
               <p class="blurb">A marketplace connecting clients and contractors, taken from concept to both stores in four months.</p>
               <ul class="metrics">
                 <li><strong>4.6★</strong><span>within six weeks</span></li>
@@ -1275,9 +482,9 @@
             </div>
             <template>
               <div class="case-layout has-shots"><div class="case-shots">
-                <img src="shots/staftr-time.webp" alt="Staftr time tracking with daily hours and invoice actions">
-                <img src="shots/staftr-role.webp" alt="Assigned role with schedule, documents, and messages">
-                <img src="shots/staftr-job.webp" alt="Job details for a managed review assignment">
+                <img src="shots/staftr-role.webp" alt="Assigned role with schedule, documents, and messages" width="560" height="1212">
+                <img src="shots/staftr-time.webp" alt="Staftr time tracking with daily hours and invoice actions" width="560" height="1212">
+                <img src="shots/staftr-job.webp" alt="Job details for a managed review assignment" width="230" height="498">
               </div><div class="case-copy">
                 <p class="eyebrow">Marketplace · React Native</p>
                 <h2>Staftr</h2>
@@ -1294,24 +501,18 @@
             </template>
           </article>
 
-          <article class="work" id="aims" data-tags="react-native">
+          <article class="work" id="aims" data-tags="react-native" data-short="AIMS+" data-slug="aims">
             <div class="cover c-aims">
               <span class="index">07</span>
-              <div class="phone" aria-hidden="true"><span class="notch"></span>
-                <div class="screen s-aims">
-                  <div class="s-top"><span>9:41</span><span>AIMS+</span></div>
-                  <div class="s-kicker">Assessment</div>
-                  <div class="s-title">Session</div>
-                  <div class="s-sub">Custom evaluation</div>
-                  <div class="s-card"><div class="s-row"><span>Diagnostics</span><b class="hi">Live</b></div></div>
-                  <div class="s-card"><div class="s-row"><span>Sections</span><b>6 / 8</b></div></div>
-                  <div class="s-bar"><span style="width:75%"></span></div>
-                </div>
-              </div>
+              <div class="mini"><div class="mini-screen">
+                <img src="shots/aims-home.webp" alt="AIMS+ training area with self-assessment and error review challenges" width="560" height="1217" loading="lazy" decoding="async">
+              </div></div>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Assessments · React Native</p>
-              <h3>AIMS+</h3>
+              <div class="work-title">
+                <img class="app-ico" src="icons/aims.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+                <div><p class="eyebrow">Assessments · React Native</p><h3>AIMS+</h3></div>
+              </div>
               <p class="blurb">Assessment suite with customizable evaluations, push routines, and localized diagnostics.</p>
               <ul class="tech"><li>React Native</li><li>TypeScript</li><li>Firebase</li></ul>
               <div class="work-actions">
@@ -1321,7 +522,11 @@
               </div>
             </div>
             <template>
-              <div class="case-layout"><div class="case-copy">
+              <div class="case-layout has-shots"><div class="case-shots">
+                <img src="shots/aims-home.webp" alt="AIMS+ training area with self-assessment and error review challenges" width="560" height="1217">
+                <img src="shots/aims-overview.webp" alt="Simulation overview with pending and completed mock exams" width="560" height="1217">
+                <img src="shots/aims-median.webp" alt="Simulation result with percentile, score, and sample median" width="560" height="1217">
+              </div><div class="case-copy">
                 <p class="eyebrow">Assessments · React Native</p>
                 <h2>AIMS+</h2>
                 <p class="case-lead">An assessment suite for customizable evaluations, with synchronized push routines and localized diagnostics.</p>
@@ -1340,14 +545,18 @@
             </template>
           </article>
 
-          <article class="work" id="photo" data-tags="swift ai">
+          <article class="work" id="photo" data-tags="swift ai" data-short="Photo AI" data-slug="photo">
             <div class="cover c-photo">
               <span class="index">08</span>
-              <img class="shot" src="shots/photo-smile.webp" alt="AI portrait editor with smile variations and a save action">
+              <div class="mini is-poster"><div class="mini-screen">
+                <img src="shots/photo-smile.webp" alt="AI portrait editor with smile variations and a save action" width="230" height="498" loading="lazy" decoding="async">
+              </div></div>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Photo · SwiftUI</p>
-              <h3>AI Photo Editing Suite</h3>
+              <div class="work-title">
+                <span class="app-ico g-photo" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+                <div><p class="eyebrow">Photo · SwiftUI</p><h3>AI Photo Editing Suite</h3></div>
+              </div>
               <p class="blurb">Image editing with AI filters, retouching, and real-time processing. Launched on both stores.</p>
               <ul class="tech"><li>SwiftUI</li><li>Core Image</li><li>Swift concurrency</li></ul>
               <div class="work-actions">
@@ -1357,9 +566,9 @@
             </div>
             <template>
               <div class="case-layout has-shots"><div class="case-shots">
-                <img src="shots/photo-lips.webp" alt="Lip retouching presets in the portrait editor">
-                <img src="shots/photo-smile.webp" alt="Smile variations for a portrait">
-                <img src="shots/photo-impression.webp" alt="Impression presets for a portrait">
+                <img src="shots/photo-smile.webp" alt="Smile variations for a portrait" width="230" height="498">
+                <img src="shots/photo-lips.webp" alt="Lip retouching presets in the portrait editor" width="230" height="498">
+                <img src="shots/photo-impression.webp" alt="Impression presets for a portrait" width="230" height="498">
               </div><div class="case-copy">
                 <p class="eyebrow">Photo · SwiftUI</p>
                 <h2>AI Photo Editing Suite</h2>
@@ -1376,11 +585,11 @@
             </template>
           </article>
 
-          <article class="work" id="kiosk" data-tags="swift ai">
+          <article class="work" id="kiosk" data-tags="swift ai" data-short="Kiosk" data-slug="kiosk">
             <div class="cover c-kiosk">
               <span class="index">09</span>
-              <div class="phone" aria-hidden="true"><span class="notch"></span>
-                <div class="screen s-kiosk">
+              <div class="mini" aria-hidden="true"><div class="mini-screen">
+                <div class="mock s-kiosk">
                   <div class="s-top"><span>9:41</span><span>Kiosk</span></div>
                   <div class="s-kicker">Assessment</div>
                   <div class="s-title">Next item</div>
@@ -1388,11 +597,14 @@
                   <div class="s-bar"><span style="width:38%"></span></div>
                   <div class="s-card"><div class="s-row"><span>Mode</span><b class="hi">Adaptive</b></div></div>
                 </div>
-              </div>
+              </div></div>
+              <span class="mock-note">Illustration</span>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Kiosk · Swift</p>
-              <h3>AI Assessment Kiosk</h3>
+              <div class="work-title">
+                <span class="app-ico g-kiosk" aria-hidden="true"><svg><use href="#i-kiosk"/></svg></span>
+                <div><p class="eyebrow">Kiosk · Swift</p><h3>AI Assessment Kiosk</h3></div>
+              </div>
               <p class="blurb">Kiosk assessments with AI question routing and adaptive logic. Launched on both stores.</p>
               <ul class="tech"><li>Swift</li><li>UIKit</li><li>Combine</li></ul>
               <div class="work-actions">
@@ -1417,22 +629,25 @@
             </template>
           </article>
 
-          <article class="work" id="phishing" data-tags="react-native">
+          <article class="work" id="phishing" data-tags="react-native" data-short="Phishing" data-slug="phishing">
             <div class="cover c-phish">
               <span class="index">10</span>
-              <div class="phone" aria-hidden="true"><span class="notch"></span>
-                <div class="screen s-phish">
+              <div class="mini" aria-hidden="true"><div class="mini-screen">
+                <div class="mock s-phish">
                   <div class="s-top"><span>9:41</span><span class="hi">ALERT</span></div>
                   <div class="s-kicker">Shield</div>
                   <div class="s-title">Lookalike</div>
                   <div class="s-card"><b>acme-login.co</b><div class="s-sub hi">Blocked</div></div>
                   <div class="s-card"><b>acme.com</b><div class="s-sub">Known domain</div></div>
                 </div>
-              </div>
+              </div></div>
+              <span class="mock-note">Illustration</span>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Security · React Native</p>
-              <h3>Phishing Prevention Tool</h3>
+              <div class="work-title">
+                <span class="app-ico g-phish" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+                <div><p class="eyebrow">Security · React Native</p><h3>Phishing Prevention Tool</h3></div>
+              </div>
               <p class="blurb">A security app that detects lookalike domain names and blocks the visit.</p>
               <ul class="tech"><li>React Native</li><li>JavaScript</li><li>Native layers</li></ul>
               <div class="work-actions">
@@ -1457,22 +672,25 @@
             </template>
           </article>
 
-          <article class="work" id="community" data-tags="swift">
+          <article class="work" id="community" data-tags="swift" data-short="Community" data-slug="community">
             <div class="cover c-community">
               <span class="index">11</span>
-              <div class="phone" aria-hidden="true"><span class="notch"></span>
-                <div class="screen s-community">
+              <div class="mini" aria-hidden="true"><div class="mini-screen">
+                <div class="mock s-community">
                   <div class="s-top"><span>9:41</span><span>Week</span></div>
                   <div class="s-kicker">Community</div>
                   <div class="s-title">Events</div>
                   <div class="s-card"><b>Thursday gathering</b><div class="s-sub">18:30 · Hall</div></div>
                   <div class="s-card"><b>Study circle</b><div class="s-sub">Saturday</div></div>
                 </div>
-              </div>
+              </div></div>
+              <span class="mock-note">Illustration</span>
             </div>
             <div class="work-body">
-              <p class="eyebrow">Community · SwiftUI</p>
-              <h3>Religion-Based Community App</h3>
+              <div class="work-title">
+                <span class="app-ico g-community" aria-hidden="true"><svg><use href="#i-people"/></svg></span>
+                <div><p class="eyebrow">Community · SwiftUI</p><h3>Religion-Based Community App</h3></div>
+              </div>
               <p class="blurb">A community app for events, activities, and religious content on iOS.</p>
               <ul class="tech"><li>SwiftUI</li><li>Swift</li><li>Core Data</li></ul>
               <div class="work-actions">
@@ -1501,41 +719,87 @@
       </div>
     </section>
 
+    <section class="section section-term" id="terminal">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Terminal</p>
+            <h2>Skip the scrolling. Ask the shell.</h2>
+          </div>
+          <p class="section-lede">It takes real commands. Try <code>ls apps</code>, <code>open pando</code>, or <code>flutter doctor</code>. Tab completes, and the arrow keys recall history.</p>
+        </div>
+        <div class="term reveal" id="term">
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dots"><i></i><i></i><i></i></span>
+            <span class="term-title">ammar@lahore — ~/apps — zsh</span>
+          </div>
+          <div class="term-body" data-term-body>
+            <div class="term-log" data-term-log role="log" aria-live="polite" aria-label="Terminal output"></div>
+            <form class="term-line" data-term-form autocomplete="off">
+              <label class="term-prompt" for="termInput"><span class="tp-user">ammar@lahore</span> <span class="tp-path">~/apps</span> %</label>
+              <input id="termInput" class="term-input" type="text" name="command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="termHelp">
+            </form>
+          </div>
+          <div class="term-chips" role="group" aria-label="Run a command">
+            <button type="button" data-cmd="help">help</button>
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="ls apps">ls apps</button>
+            <button type="button" data-cmd="open pando">open pando</button>
+            <button type="button" data-cmd="flutter doctor">flutter doctor</button>
+            <button type="button" data-cmd="experience">experience</button>
+            <button type="button" data-cmd="contact">contact</button>
+            <button type="button" data-cmd="hire">hire</button>
+          </div>
+          <p class="sr-only" id="termHelp">Type a command and press Enter. Type help to list commands.</p>
+        </div>
+        <noscript><p class="section-lede">The terminal needs JavaScript. Everything it answers is also on this page.</p></noscript>
+      </div>
+    </section>
+
     <section class="section" id="experience">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <p class="eyebrow">Experience</p>
             <h2>Six roles, from internship to staff engineer.</h2>
           </div>
           <p class="section-lede">Staff Mobile Engineer at AlhadiTech since 18 Oct 2026. The products above were delivered at 10Pearls, across three successive titles.</p>
         </div>
-        <div class="roles">
-          <article class="role">
-            <div class="role-aside"><strong>18 Oct 2026 — Present</strong></div>
-            <div>
-              <h3>Staff Mobile Engineer</h3>
-              <p class="role-company">AlhadiTech</p>
+        <div class="roles-tools reveal">
+          <button class="text-btn" type="button" data-roles-toggle aria-expanded="false">Expand all</button>
+        </div>
+        <ol class="roles" data-roles>
+          <li class="role is-current reveal">
+            <details open>
+              <summary>
+                <span class="role-when"><strong>18 Oct 2026 — Present</strong></span>
+                <span class="role-what"><span class="role-title">Staff Mobile Engineer</span><span class="role-company">AlhadiTech</span></span>
+                <svg class="icon role-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </summary>
               <ul class="role-list">
                 <li>Continued in the same role after probation, with the title updated from Senior Flutter Developer to Staff Mobile Engineer on 18 Oct 2026.</li>
               </ul>
-            </div>
-          </article>
-          <article class="role">
-            <div class="role-aside"><strong>16 Jul 2026 — 16 Oct 2026</strong></div>
-            <div>
-              <h3>Senior Flutter Developer</h3>
-              <p class="role-company">AlhadiTech</p>
+            </details>
+          </li>
+          <li class="role reveal">
+            <details>
+              <summary>
+                <span class="role-when"><strong>16 Jul 2026 — 16 Oct 2026</strong></span>
+                <span class="role-what"><span class="role-title">Senior Flutter Developer</span><span class="role-company">AlhadiTech</span></span>
+                <svg class="icon role-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </summary>
               <ul class="role-list">
                 <li>Joined as Senior Flutter Developer and completed the probationary period on 16 Oct 2026.</li>
               </ul>
-            </div>
-          </article>
-          <article class="role">
-            <div class="role-aside"><strong>Jul 2025 — May 2026</strong>Lahore, Pakistan</div>
-            <div>
-              <h3>Senior Software Consultant</h3>
-              <p class="role-company">10Pearls (Pvt.) Ltd</p>
+            </details>
+          </li>
+          <li class="role reveal">
+            <details open>
+              <summary>
+                <span class="role-when"><strong>Jul 2025 — May 2026</strong>Lahore, Pakistan</span>
+                <span class="role-what"><span class="role-title">Senior Software Consultant</span><span class="role-company">10Pearls (Pvt.) Ltd</span></span>
+                <svg class="icon role-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </summary>
               <ul class="role-list">
                 <li>Spearheaded React Native development for two AI-powered products (AI Assessment Kiosk and AI Photo Editing Suite), successfully launching both on the App Store and Play Store within stipulated deadlines.</li>
                 <li>Instituted Clean Architecture with MVVM across a 6-engineer codebase, which accelerated new feature onboarding by 40% and decreased cross-module merge conflicts by 55%.</li>
@@ -1543,13 +807,15 @@
                 <li>Integrated Firebase Authentication, Cloud Messaging (FCM), and Crashlytics, achieving a 99.5% push notification delivery rate and eliminating undetected crash incidents for two consecutive quarters.</li>
                 <li>Facilitated bi-weekly code reviews for four engineers, elevating unit and UI test coverage from 42% to 75% and reducing the average pull request review cycle from four days to two.</li>
               </ul>
-            </div>
-          </article>
-          <article class="role">
-            <div class="role-aside"><strong>Jun 2023 — Jun 2025</strong>Lahore, Pakistan</div>
-            <div>
-              <h3>Software Consultant</h3>
-              <p class="role-company">10Pearls (Pvt.) Ltd</p>
+            </details>
+          </li>
+          <li class="role reveal">
+            <details>
+              <summary>
+                <span class="role-when"><strong>Jun 2023 — Jun 2025</strong>Lahore, Pakistan</span>
+                <span class="role-what"><span class="role-title">Software Consultant</span><span class="role-company">10Pearls (Pvt.) Ltd</span></span>
+                <svg class="icon role-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </summary>
               <ul class="role-list">
                 <li>Developed a Smart EV Charging Network application in React Native, incorporating Bluetooth device control and real-time session telemetry, which achieved over 10,000 monthly active users across three countries within six months of its release.</li>
                 <li>Engineered real-time messaging and video conferencing capabilities for an Enterprise Communication Platform using React Native, maintaining over 500 concurrent users with average call-setup latency below 200 milliseconds.</li>
@@ -1557,71 +823,77 @@
                 <li>Rectified 12 state-management regressions attributed to race conditions in asynchronous API calls by implementing structured Redux middleware fixes, consequently decreasing the Application Not Responding (ANR) rate by 35% over two sprints.</li>
                 <li>Enhanced unit, UI, and API test coverage from 30% to 68%, which enabled a GitHub Actions CI gate that successfully blocked 95% of regressions before they entered the quality assurance queue.</li>
               </ul>
-            </div>
-          </article>
-          <article class="role">
-            <div class="role-aside"><strong>Jun 2022 — Jun 2023</strong>Lahore, Pakistan</div>
-            <div>
-              <h3>Associate Software Consultant</h3>
-              <p class="role-company">10Pearls (Pvt.) Ltd</p>
+            </details>
+          </li>
+          <li class="role reveal">
+            <details>
+              <summary>
+                <span class="role-when"><strong>Jun 2022 — Jun 2023</strong>Lahore, Pakistan</span>
+                <span class="role-what"><span class="role-title">Associate Software Consultant</span><span class="role-company">10Pearls (Pvt.) Ltd</span></span>
+                <svg class="icon role-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </summary>
               <ul class="role-list">
                 <li>Constructed a Medical Exam Prep React Native application featuring over 500 question sets, adaptive difficulty, and a timed simulation mode; the app attained 8,000 downloads and a 4.4-star rating in the first quarter post-launch.</li>
                 <li>Re-architected an E-Learning quiz engine, transitioning from synchronous callbacks to asynchronous data loading, which halved quiz-screen load times and improved 30-day user retention by 20%.</li>
                 <li>Specified and integrated more than 15 REST endpoints in collaboration with 3 backend engineers, utilizing versioned API contracts to maintain zero breaking-change incidents across 4 staged rollouts.</li>
                 <li>Developed Staftr, a freelance marketplace React Native application from conception to App Store and Play Store release within four months, achieving a 4.6-star rating from over 300 reviews within six weeks of its launch.</li>
               </ul>
-            </div>
-          </article>
-          <article class="role">
-            <div class="role-aside"><strong>Apr 2021 — May 2022</strong>Lahore, Pakistan</div>
-            <div>
-              <h3>Junior Software Engineer</h3>
-              <p class="role-company">Wishsol Pvt Ltd</p>
+            </details>
+          </li>
+          <li class="role reveal">
+            <details>
+              <summary>
+                <span class="role-when"><strong>Apr 2021 — May 2022</strong>Lahore, Pakistan</span>
+                <span class="role-what"><span class="role-title">Junior Software Engineer</span><span class="role-company">Wishsol Pvt Ltd</span></span>
+                <svg class="icon role-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </summary>
               <ul class="role-list">
                 <li>Built 3 React Native client applications that integrated REST APIs with backend systems, delivering 8 feature releases over 13 months while concurrently completing a full-time Computer Science degree at NUST.</li>
                 <li>Contributed to a Clean Architecture refactoring initiative under senior supervision, successfully reducing redundant component code by 25% across 2 production applications.</li>
               </ul>
-            </div>
-          </article>
-          <article class="role">
-            <div class="role-aside"><strong>May 2021 — Sep 2021</strong>Lahore, Pakistan</div>
-            <div>
-              <h3>Web Developer Intern</h3>
-              <p class="role-company">Techylem Solutions Pvt Ltd</p>
+            </details>
+          </li>
+          <li class="role reveal">
+            <details>
+              <summary>
+                <span class="role-when"><strong>May 2021 — Sep 2021</strong>Lahore, Pakistan</span>
+                <span class="role-what"><span class="role-title">Web Developer Intern</span><span class="role-company">Techylem Solutions Pvt Ltd</span></span>
+                <svg class="icon role-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </summary>
               <ul class="role-list">
                 <li>Maintained Flutter-based mobile applications for both Android and iOS, triaging over 15 defects and enhancing stability across 2 release cycles.</li>
                 <li>Assessed and resolved performance issues in production builds, resulting in a 20% reduction in average screen render time.</li>
               </ul>
-            </div>
-          </article>
-        </div>
+            </details>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section class="section" id="skills">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <p class="eyebrow">Capabilities</p>
             <h2>How the work gets built.</h2>
           </div>
-          <p class="section-lede">Architecture, measurement, and release discipline around the frameworks below.</p>
+          <p class="section-lede">Architecture, measurement, and release discipline around the frameworks below. Pick a skill with a count to see the projects that use it.</p>
         </div>
         <div class="principles">
-          <article>
+          <article class="reveal">
             <h3>Architecture</h3>
             <p>Clean Architecture and MVVM so a feature can land without tangling the rest of a multi-engineer codebase.</p>
           </article>
-          <article>
+          <article class="reveal">
             <h3>Performance</h3>
             <p>Profile render paths and bridge traffic with Flipper and React DevTools before they show up as jank in a release build.</p>
           </article>
-          <article>
+          <article class="reveal">
             <h3>Release discipline</h3>
             <p>Unit, UI, and API tests, Crashlytics, and App Store / Play Store launches treated as part of the product.</p>
           </article>
         </div>
-        <div class="skill-groups">
+        <div class="skill-groups reveal" data-skills>
           <div>
             <h3>Mobile</h3>
             <ul class="tags">
@@ -1644,10 +916,10 @@
       </div>
     </section>
 
-    <section class="section" id="education">
+    <section class="section section-edu" id="education">
       <div class="wrap">
-        <p class="eyebrow">Education</p>
-        <div class="edu">
+        <p class="eyebrow reveal">Education</p>
+        <div class="edu reveal">
           <div class="edu-copy">
             <h3>Bachelor of Science in Computer Science</h3>
             <p>National University of Sciences and Technology (NUST)<br>Islamabad, Pakistan</p>
@@ -1661,7 +933,14 @@
   <footer class="site-footer" id="contact">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
-      <a class="footer-email" href="mailto:ammarmuhammad992@gmail.com">ammarmuhammad992@gmail.com</a>
+      <div class="footer-mail">
+        <a class="footer-email" href="mailto:ammarmuhammad992@gmail.com">ammarmuhammad992@gmail.com</a>
+        <button class="copy-btn" type="button" data-copy="ammarmuhammad992@gmail.com">
+          <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+          <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>
+          <span data-copy-label aria-live="polite">Copy email</span>
+        </button>
+      </div>
       <ul class="footer-links">
         <li><a href="tel:+923226258404">(+92) 322 625 8404</a></li>
         <li>Lahore, Pakistan</li>
@@ -1675,121 +954,12 @@
   <dialog id="caseDialog" aria-label="Project details">
     <div class="dialog-shell">
       <button class="dialog-close" type="button" data-close aria-label="Close project details">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
       <div class="dialog-body"></div>
     </div>
   </dialog>
 
-  <script>
-    const header = document.querySelector(".site-header");
-    const nav = document.getElementById("site-nav");
-    const toggle = document.querySelector(".nav-toggle");
-    const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
-    const sections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
-
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(open));
-    });
-
-    nav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!event.target.closest(".site-header")) {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && nav.classList.contains("is-open")) {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.focus();
-      }
-    });
-
-    const spy = () => {
-      header.classList.toggle("is-solid", window.scrollY > 20);
-      const marker = window.scrollY + 140;
-      let current = null;
-      sections.forEach((section) => {
-        if (section.offsetTop <= marker) current = section;
-      });
-      navLinks.forEach((link) => {
-        const active = Boolean(current && link.getAttribute("href") === `#${current.id}`);
-        link.classList.toggle("is-active", active);
-        if (active) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      });
-    };
-    spy();
-    window.addEventListener("scroll", spy, { passive: true });
-
-    const grid = document.querySelector(".work-grid");
-    const filters = [...document.querySelectorAll(".filter")];
-    const count = document.querySelector("[data-count]");
-    const empty = document.getElementById("emptyState");
-    const works = [...grid.querySelectorAll(".work")];
-
-    filters.forEach((button) => {
-      button.addEventListener("click", () => {
-        filters.forEach((item) => item.setAttribute("aria-pressed", "false"));
-        button.setAttribute("aria-pressed", "true");
-        const key = button.dataset.filter;
-        let visible = 0;
-        works.forEach((work) => {
-          const tags = (work.dataset.tags || "").split(/\s+/);
-          const show = key === "all" || tags.includes(key);
-          work.hidden = !show;
-          if (show) visible += 1;
-        });
-        grid.classList.toggle("is-featured", key === "all");
-        grid.classList.toggle("is-single", visible === 1);
-        count.textContent = `${visible} project${visible === 1 ? "" : "s"}`;
-        empty.hidden = visible !== 0;
-      });
-    });
-
-    const dialog = document.getElementById("caseDialog");
-    const dialogBody = dialog.querySelector(".dialog-body");
-
-    const openCase = (work) => {
-      const template = work.querySelector("template");
-      if (!template) return;
-      dialogBody.replaceChildren(template.content.cloneNode(true));
-      const cover = work.querySelector(".cover");
-      const layout = dialogBody.querySelector(".case-layout");
-      if (cover && layout && !layout.querySelector(".case-shots")) {
-        const clone = cover.cloneNode(true);
-        clone.classList.add("in-dialog");
-        layout.prepend(clone);
-      }
-      const heading = dialogBody.querySelector("h2");
-      if (heading) {
-        heading.id = "caseTitle";
-        dialog.setAttribute("aria-labelledby", "caseTitle");
-      }
-      if (!dialog.open) dialog.showModal();
-    };
-
-    grid.addEventListener("click", (event) => {
-      if (event.target.closest("a")) return;
-      const work = event.target.closest(".work");
-      if (!work) return;
-      openCase(work);
-    });
-
-    dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
